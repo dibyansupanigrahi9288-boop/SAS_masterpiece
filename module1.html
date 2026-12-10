@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0917" />
+  <title>Secret Animation Studios — Project Moonlit Whispers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="module1.css" />
+</head>
+<body>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="projectorWipe" class="projector-wipe" aria-hidden="true"></div>
+  <div id="unlockShockwave" class="unlock-shockwave" aria-hidden="true"></div>
+
+  <!-- STAGE 1A: NETFLIX / DISNEY+ STYLE STUDIO INTRO -->
+  <section id="screenIntro" class="screen active" aria-label="Studio Intro">
+    <canvas id="introCanvas" aria-hidden="true"></canvas>
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <div class="intro-content">
+      <div class="intro-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="intro-crest-svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde8a6" />
+              <stop offset="50%" stop-color="#f0c975" />
+              <stop offset="100%" stop-color="#b9832c" />
+            </linearGradient>
+          </defs>
+          <path class="castle-draw castle-star" pathLength="100" d="M60 14 L64 28 L74 28 L66 35 L69 45 L60 39 L51 45 L54 35 L46 28 L56 28 Z" fill="url(#goldGrad)" />
+          <path class="castle-draw castle-towers" pathLength="100" d="M26 92 V64 L34 54 L42 64 V92 M46 92 V50 L60 34 L74 50 V92 M78 92 V64 L86 54 L94 64 V92" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linejoin="round" />
+          <path class="castle-draw castle-base" pathLength="100" d="M18 92 H102" stroke="url(#goldGrad)" stroke-width="2.4" stroke-linecap="round" />
+          <path class="castle-draw intro-arc-path" pathLength="100" d="M18 76 Q60 32 104 52" fill="none" stroke="url(#goldGrad)" stroke-width="1.6" />
+        </svg>
+      </div>
+
+      <p class="intro-kicker">ORIGINAL PRODUCTION</p>
+      <h1 id="introTitle" class="intro-title" data-text="SECRET ANIMATION STUDIOS">SECRET ANIMATION STUDIOS</h1>
+      <p class="intro-sub">A Moonlit Whispers Experience</p>
+    </div>
+
+    <button id="skipIntroBtn" class="skip-intro-btn" type="button" aria-label="Skip Studio Intro">
+      Tap anywhere to skip <span>›</span>
+    </button>
+  </section>
+
+  <!-- STAGE 1B: DISNEY+ / HOTSTAR FLOATING PASSPHRASE GATE -->
+  <section id="screenGate" class="screen" aria-label="Passphrase Gate">
+    <canvas id="gateSky" aria-hidden="true"></canvas>
+    <div id="keypadBackdrop" class="keypad-backdrop" aria-hidden="true"></div>
+
+    <div id="gateCard" class="gate-card" role="dialog" aria-labelledby="gateHeading">
+      <div id="gateDragBar" class="gate-drag-bar" title="Drag to move" tabindex="0" aria-label="Drag handle for passphrase card">
+        <div class="gate-window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="gate-bar-label">PRIVATE VAULT · ACCESS</span>
+        <span class="gate-drag-grip" aria-hidden="true">⋮⋮</span>
+      </div>
+
+      <div class="gate-body">
+        <div id="gateCrest" class="gate-crest" title="Secret Animation Studios">★</div>
+        <p class="gate-eyebrow">FOR THE MOST SPECIAL ONE</p>
+        <h2 id="gateHeading" class="gate-heading">Unlock Your Story</h2>
+        <p class="gate-subtitle">Whisper the nickname only your heart answers to.</p>
+
+        <div id="gateMagicShell" class="magic-input-shell">
+          <input
+            id="gateInput"
+            class="magic-native-input"
+            type="text"
+            inputmode="text"
+            enterkeyhint="go"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="42"
+            aria-label="Enter secret passphrase"
+          />
+
+          <div class="magic-visual-wrap" aria-hidden="true">
+            <span id="gateVisualText" class="magic-visual-text is-placeholder">Whisper the secret key…</span>
+            <span class="magic-caret"></span>
+          </div>
+
+          <button id="gateEyeBtn" class="eye-toggle-btn" type="button" aria-label="Toggle passphrase visibility" aria-pressed="false">
+            <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <svg class="eye-icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+              <line x1="2" y1="2" x2="22" y2="22" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="automask-status">
+          <span id="autoMaskLabel">Masked for privacy</span>
+          <div class="automask-track"><div id="autoMaskBar" class="automask-bar"></div></div>
+        </div>
+
+        <div class="gate-actions">
+          <button id="gateUnlockBtn" class="btn-primary" type="button">Open Fairy Tale ★</button>
+          <button id="gateRiddleBtn" class="btn-ghost" type="button">Riddle</button>
+          <button id="gateKeypadToggle" class="btn-ghost btn-icon-only" type="button" aria-expanded="false" aria-label="Toggle on-screen keypad">⌨</button>
+        </div>
+
+        <p id="gateHint" class="gate-hint" role="note"></p>
+
+        <div id="gateKeypad" class="sleek-keypad" aria-hidden="true">
+          <div class="keypad-row">
+            <button type="button" tabindex="0" data-key="Q">Q</button><button type="button" tabindex="0" data-key="W">W</button>
+            <button type="button" tabindex="0" data-key="E">E</button><button type="button" tabindex="0" data-key="R">R</button>
+            <button type="button" tabindex="0" data-key="T">T</button><button type="button" tabindex="0" data-key="Y">Y</button>
+            <button type="button" tabindex="0" data-key="U">U</button><button type="button" tabindex="0" data-key="I">I</button>
+            <button type="button" tabindex="0" data-key="O">O</button><button type="button" tabindex="0" data-key="P">P</button>
+          </div>
+          <div class="keypad-row">
+            <button type="button" tabindex="0" data-key="A">A</button><button type="button" tabindex="0" data-key="S">S</button>
+            <button type="button" tabindex="0" data-key="D">D</button><button type="button" tabindex="0" data-key="F">F</button>
+            <button type="button" tabindex="0" data-key="G">G</button><button type="button" tabindex="0" data-key="H">H</button>
+            <button type="button" tabindex="0" data-key="J">J</button><button type="button" tabindex="0" data-key="K">K</button>
+            <button type="button" tabindex="0" data-key="L">L</button>
+          </div>
+          <div class="keypad-row">
+            <button type="button" tabindex="0" data-key="Z">Z</button><button type="button" tabindex="0" data-key="X">X</button>
+            <button type="button" tabindex="0" data-key="C">C</button><button type="button" tabindex="0" data-key="V">V</button>
+            <button type="button" tabindex="0" data-key="B">B</button><button type="button" tabindex="0" data-key="N">N</button>
+            <button type="button" tabindex="0" data-key="M">M</button>
+            <button type="button" tabindex="0" class="key-fn" data-action="back" aria-label="Backspace">⌫</button>
+          </div>
+          <div class="keypad-row keypad-bottom">
+            <button type="button" tabindex="0" class="key-fn key-clear" data-action="clear">CLEAR</button>
+            <button type="button" tabindex="0" class="key-space" data-key=" ">SPACE</button>
+            <button type="button" tabindex="0" class="key-fn key-enter" data-action="enter">ENTER ★</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="resize-handle resize-e" data-resize="e" aria-hidden="true"></div>
+      <div class="resize-handle resize-s" data-resize="s" aria-hidden="true"></div>
+      <div class="resize-handle resize-se" data-resize="se" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <script src="module1.js"></script>
+</body>
+</html>
