@@ -1,153 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d0917" />
-  <title>Secret Animation Studios — Project Moonlit Whispers</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="module1.css" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0b0714"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="SAS"/>
+<meta name="description" content="Secret Animation Studios presents Project Moonlit Whispers — an interactive cinematic storybook."/>
+<link rel="canonical" href="https://dibyansupanigrahi9288-boop.github.io/SAS_masterpiece/module1.html"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://dibyansupanigrahi9288-boop.github.io/SAS_masterpiece/module1.html"/>
+<meta property="og:title" content="Secret Animation Studios — Project Moonlit Whispers"/>
+<meta property="og:description" content="Unlock the private vault to enter an interactive cinematic storybook."/>
+<meta property="og:image" content="https://dibyansupanigrahi9288-boop.github.io/SAS_masterpiece/og-preview.png"/>
+<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://dibyansupanigrahi9288-boop.github.io/SAS_masterpiece/og-preview.png"/>
+<title>Secret Animation Studios — Project Moonlit Whispers</title>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="./icon-192.png"/>
+<link rel="icon" type="image/svg+xml" href="./icon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./module1.css" onerror="window.__sasAssetFail&&window.__sasAssetFail()"/>
+
+<!-- ══════════════════════════════════════════════════════════════
+     OWNER CONFIG — THE ONLY LINE YOU EDIT WHEN THE FILM IS READY.
+     Put your video filename/URL in MOVIE_SRC. Empty = poster state.
+     ══════════════════════════════════════════════════════════════ -->
+<script>
+  window.SAS_CONFIG = { MOVIE_SRC: '', MOVIE_POSTER: '' };
+  window.__sasAssetFail = function () {
+    var b = document.getElementById('recoveryBanner'); if (b) b.hidden = false;
+  };
+</script>
 </head>
 <body>
-  <div id="toast" role="status" aria-live="polite"></div>
-  <div id="projectorWipe" class="projector-wipe" aria-hidden="true"></div>
-  <div id="unlockShockwave" class="unlock-shockwave" aria-hidden="true"></div>
+<noscript><div class="recovery-banner"><strong>JavaScript is required.</strong><span>Enable it and reload to enter the studio.</span></div></noscript>
 
-  <!-- STAGE 1A: NETFLIX / DISNEY+ STYLE STUDIO INTRO -->
-  <section id="screenIntro" class="screen active" aria-label="Studio Intro">
+<div id="recoveryBanner" class="recovery-banner" role="alert" hidden>
+  <strong>Some studio assets did not load.</strong>
+  <span>Check your connection, then reload.</span>
+  <div class="recovery-actions">
+    <button type="button" class="btn-primary btn-sm" onclick="location.reload()">Reload</button>
+    <button type="button" class="btn-ghost btn-sm" onclick="document.getElementById('recoveryBanner').hidden=true">Dismiss</button>
+  </div>
+</div>
+
+<div class="aurora-mesh" aria-hidden="true"></div>
+<div class="studio-vignette" aria-hidden="true"></div>
+<canvas id="constellationSky" aria-hidden="true"></canvas>
+<div id="filmBurn" class="film-burn" aria-hidden="true"></div>
+<div id="lensFlare" class="anamorphic-flare" aria-hidden="true"></div>
+<div id="unlockIris" class="unlock-iris" aria-hidden="true">
+  <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="18 8"/><circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/></svg>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="appShell">
+  <nav class="utility-rail" aria-label="Studio controls">
+    <button id="utilMuteBtn" class="util-btn" type="button" aria-label="Mute sound" aria-pressed="false" title="Sound">
+      <svg class="ico ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+      <svg class="ico ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+    </button>
+    <button id="utilFsBtn" class="util-btn" type="button" aria-label="Enter fullscreen" aria-pressed="false" title="Fullscreen">
+      <svg class="ico ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      <svg class="ico ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+    <button id="utilInstallBtn" class="util-btn" type="button" aria-label="Install app" title="Install" hidden>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14"/></svg>
+    </button>
+    <button id="utilResetBtn" class="util-btn" type="button" aria-label="Reset card layout" title="Reset layout" hidden>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg>
+    </button>
+  </nav>
+
+  <aside id="iosCoachMark" class="ios-coachmark" role="dialog" aria-labelledby="coachTitle" hidden>
+    <div><strong id="coachTitle">App mode on iPhone</strong>
+      <p>iOS Safari does not allow web fullscreen. For edge-to-edge, tap <b>Share</b> → <b>Add to Home Screen</b>.</p></div>
+    <button id="dismissCoachBtn" class="btn-ghost btn-sm" type="button">Got it</button>
+  </aside>
+
+  <!-- SCREEN 1 · STUDIO INTRO -->
+  <section id="screenIntro" class="screen active" aria-label="Studio intro">
     <canvas id="introCanvas" aria-hidden="true"></canvas>
     <div class="film-grain" aria-hidden="true"></div>
-
     <div class="intro-content">
       <div class="intro-emblem" aria-hidden="true">
-        <svg viewBox="0 0 120 120" class="intro-crest-svg">
-          <defs>
-            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fde8a6" />
-              <stop offset="50%" stop-color="#f0c975" />
-              <stop offset="100%" stop-color="#b9832c" />
-            </linearGradient>
-          </defs>
-          <path class="castle-draw castle-star" pathLength="100" d="M60 14 L64 28 L74 28 L66 35 L69 45 L60 39 L51 45 L54 35 L46 28 L56 28 Z" fill="url(#goldGrad)" />
-          <path class="castle-draw castle-towers" pathLength="100" d="M26 92 V64 L34 54 L42 64 V92 M46 92 V50 L60 34 L74 50 V92 M78 92 V64 L86 54 L94 64 V92" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linejoin="round" />
-          <path class="castle-draw castle-base" pathLength="100" d="M18 92 H102" stroke="url(#goldGrad)" stroke-width="2.4" stroke-linecap="round" />
-          <path class="castle-draw intro-arc-path" pathLength="100" d="M18 76 Q60 32 104 52" fill="none" stroke="url(#goldGrad)" stroke-width="1.6" />
+        <svg viewBox="0 0 120 120">
+          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf3df"/><stop offset=".5" stop-color="#f0c975"/><stop offset="1" stop-color="#e88ca5"/></linearGradient></defs>
+          <path class="draw star" pathLength="100" d="M60 14 64 28 74 28 66 35 69 45 60 39 51 45 54 35 46 28 56 28Z" fill="url(#gg)"/>
+          <path class="draw towers" pathLength="100" d="M26 92V64l8-10 8 10v28M46 92V50l14-16 14 16v42M78 92V64l8-10 8 10v28" fill="none" stroke="url(#gg)" stroke-width="2.2" stroke-linejoin="round"/>
+          <path class="draw base" pathLength="100" d="M18 92h84" stroke="url(#gg)" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="draw arc" pathLength="100" d="M18 76Q60 32 104 52" fill="none" stroke="url(#gg)" stroke-width="1.6"/>
         </svg>
       </div>
-
       <p class="intro-kicker">ORIGINAL PRODUCTION</p>
-      <h1 id="introTitle" class="intro-title" data-text="SECRET ANIMATION STUDIOS">SECRET ANIMATION STUDIOS</h1>
+      <h1 id="introTitle" class="intro-title" tabindex="-1" data-text="SECRET ANIMATION STUDIOS">SECRET ANIMATION STUDIOS</h1>
       <p class="intro-sub">A Moonlit Whispers Experience</p>
     </div>
-
-    <button id="skipIntroBtn" class="skip-intro-btn" type="button" aria-label="Skip Studio Intro">
-      Tap anywhere to skip <span>›</span>
+    <button id="skipIntroBtn" class="skip-intro-btn" type="button">
+      <span>Tap anywhere to skip</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
   </section>
 
-  <!-- STAGE 1B: DISNEY+ / HOTSTAR FLOATING PASSPHRASE GATE -->
-  <section id="screenGate" class="screen" aria-label="Passphrase Gate">
+  <!-- SCREEN 2 · VAULT GATE -->
+  <section id="screenGate" class="screen" aria-label="Passphrase gate">
     <canvas id="gateSky" aria-hidden="true"></canvas>
     <div id="keypadBackdrop" class="keypad-backdrop" aria-hidden="true"></div>
+    <div class="gate-stage">
+      <aside class="studio-panel" aria-label="Production overview">
+        <div class="panel-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg></div>
+        <p class="panel-kicker">SECRET ANIMATION STUDIOS</p>
+        <h2 class="panel-title">Project Moonlit Whispers</h2>
+        <p class="panel-copy">A private screening room built for one viewer. Whisper the key to begin.</p>
+        <div class="film-strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <ol class="roadmap">
+          <li class="on"><span>01</span> The Secret Vault</li>
+          <li><span>02</span> Screening Room</li>
+          <li><span>03</span> Feature Short</li>
+          <li><span>04</span> Chapter One</li>
+        </ol>
+      </aside>
 
-    <div id="gateCard" class="gate-card" role="dialog" aria-labelledby="gateHeading">
-      <div id="gateDragBar" class="gate-drag-bar" title="Drag to move" tabindex="0" aria-label="Drag handle for passphrase card">
-        <div class="gate-window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-        <span class="gate-bar-label">PRIVATE VAULT · ACCESS</span>
-        <span class="gate-drag-grip" aria-hidden="true">⋮⋮</span>
-      </div>
-
-      <div class="gate-body">
-        <div id="gateCrest" class="gate-crest" title="Secret Animation Studios">★</div>
-        <p class="gate-eyebrow">FOR THE MOST SPECIAL ONE</p>
-        <h2 id="gateHeading" class="gate-heading">Unlock Your Story</h2>
-        <p class="gate-subtitle">Whisper the nickname only your heart answers to.</p>
-
-        <div id="gateMagicShell" class="magic-input-shell">
-          <input
-            id="gateInput"
-            class="magic-native-input"
-            type="text"
-            inputmode="text"
-            enterkeyhint="go"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="none"
-            spellcheck="false"
-            maxlength="42"
-            aria-label="Enter secret passphrase"
-          />
-
-          <div class="magic-visual-wrap" aria-hidden="true">
-            <span id="gateVisualText" class="magic-visual-text is-placeholder">Whisper the secret key…</span>
-            <span class="magic-caret"></span>
+      <div id="cardWrap" class="card-wrap">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div id="gateCard" class="gate-card" role="dialog" aria-labelledby="gateHeading">
+          <svg class="guilloche" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+            <circle cx="200" cy="200" r="170" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="4 6"/>
+            <circle cx="200" cy="200" r="120" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="2 5"/>
+          </svg>
+          <div id="gateDragBar" class="drag-bar" tabindex="0" role="button"
+               aria-label="Card header. Drag to move. Shift plus arrow keys to resize. Double-tap to reset.">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="bar-label">PRIVATE VAULT · ACCESS</span>
+            <span class="grip" aria-hidden="true">⋮⋮</span>
           </div>
 
-          <button id="gateEyeBtn" class="eye-toggle-btn" type="button" aria-label="Toggle passphrase visibility" aria-pressed="false">
-            <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-            <svg class="eye-icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
-              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
-              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
-              <line x1="2" y1="2" x2="22" y2="22" />
-            </svg>
+          <div id="gateBody" class="gate-body">
+            <div id="resumeBanner" class="resume-banner" hidden>
+              <span class="resume-chip">Saved journey found</span>
+              <div class="resume-btns">
+                <button id="resumeBtn" class="btn-primary btn-sm" type="button">Resume</button>
+                <button id="startOverBtn" class="btn-ghost btn-sm" type="button">Start over</button>
+              </div>
+            </div>
+
+            <div class="crest" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg></div>
+            <p class="eyebrow">FOR THE MOST SPECIAL ONE</p>
+            <h1 id="gateHeading" class="heading" tabindex="-1">Unlock Your Story</h1>
+            <p class="subtitle">Whisper the nickname only your heart answers to.</p>
+
+            <div id="gateMagicShell" class="magic-shell">
+              <input id="gateInput" class="native-input" type="text" inputmode="none" readonly
+                     enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="none"
+                     spellcheck="false" maxlength="42" aria-label="Secret passphrase"
+                     aria-describedby="gateHint"/>
+              <div class="visual-wrap" aria-hidden="true">
+                <span id="gateVisualText" class="visual-text is-placeholder">Whisper the secret key…</span>
+                <span class="caret"></span>
+              </div>
+              <button id="gateEyeBtn" class="eye-btn" type="button" aria-label="Reveal or mask passphrase" aria-pressed="false">
+                <svg class="ico eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="ico eye-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 9.9a3 3 0 1 0 4.2 4.2"/><path d="M10.7 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a13.2 13.2 0 0 1-1.7 2.7"/><path d="M6.6 6.6A13.5 13.5 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+              </button>
+            </div>
+
+            <div class="automask" data-state="idle">
+              <span id="autoMaskLabel">Vault sealed · ready</span>
+              <span class="track"><i id="autoMaskBar"></i></span>
+            </div>
+
+            <div class="sys-row">
+              <button id="sysKeyboardBtn" class="sys-toggle" type="button" aria-pressed="false">Use system keyboard</button>
+            </div>
+
+            <div class="feedback">
+              <span id="riddleChip" class="riddle-chip" hidden>Riddle 1/3</span>
+              <p id="gateStatus" class="status" role="status" aria-live="polite"></p>
+            </div>
+            <p id="gateHint" class="hint" aria-live="polite"></p>
+
+            <div class="actions">
+              <button id="gateUnlockBtn" class="btn-primary" type="button">
+                <span>Open Fairy Tale</span>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>
+              </button>
+              <button id="gateRiddleBtn" class="btn-ghost" type="button">Riddle</button>
+              <button id="gateKeypadToggle" class="btn-ghost btn-icon" type="button" aria-expanded="false" aria-label="Toggle keypad">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="9" x2="6.01" y2="9"/><line x1="10" y1="9" x2="10.01" y2="9"/><line x1="14" y1="9" x2="14.01" y2="9"/><line x1="18" y1="9" x2="18.01" y2="9"/><line x1="7" y1="13" x2="7.01" y2="13"/><line x1="11" y1="13" x2="11.01" y2="13"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="7" y1="16" x2="17" y2="16"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="gateKeypad" class="keypad" aria-hidden="true">
+            <div class="krow knum">
+              <button type="button" data-row="0" data-key="1">1</button><button type="button" data-row="0" data-key="2">2</button><button type="button" data-row="0" data-key="3">3</button><button type="button" data-row="0" data-key="4">4</button><button type="button" data-row="0" data-key="5">5</button>
+              <button type="button" data-row="0" data-key="6">6</button><button type="button" data-row="0" data-key="7">7</button><button type="button" data-row="0" data-key="8">8</button><button type="button" data-row="0" data-key="9">9</button><button type="button" data-row="0" data-key="0">0</button>
+            </div>
+            <div class="kdivider" aria-hidden="true"></div>
+            <div class="krow">
+              <button type="button" data-row="1" data-key="q">q</button><button type="button" data-row="1" data-key="w">w</button><button type="button" data-row="1" data-key="e">e</button><button type="button" data-row="1" data-key="r">r</button><button type="button" data-row="1" data-key="t">t</button><button type="button" data-row="1" data-key="y">y</button><button type="button" data-row="1" data-key="u">u</button><button type="button" data-row="1" data-key="i">i</button><button type="button" data-row="1" data-key="o">o</button><button type="button" data-row="1" data-key="p">p</button>
+            </div>
+            <div class="krow">
+              <button type="button" data-row="2" data-key="a">a</button><button type="button" data-row="2" data-key="s">s</button><button type="button" data-row="2" data-key="d">d</button><button type="button" data-row="2" data-key="f">f</button><button type="button" data-row="2" data-key="g">g</button><button type="button" data-row="2" data-key="h">h</button><button type="button" data-row="2" data-key="j">j</button><button type="button" data-row="2" data-key="k">k</button><button type="button" data-row="2" data-key="l">l</button>
+            </div>
+            <div class="krow">
+              <button type="button" data-row="3" data-key="z">z</button><button type="button" data-row="3" data-key="x">x</button><button type="button" data-row="3" data-key="c">c</button><button type="button" data-row="3" data-key="v">v</button><button type="button" data-row="3" data-key="b">b</button><button type="button" data-row="3" data-key="n">n</button><button type="button" data-row="3" data-key="m">m</button>
+              <button type="button" class="kfn kback" data-row="3" data-action="back" aria-label="Backspace">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+              </button>
+            </div>
+            <div class="krow kbottom">
+              <button type="button" class="kfn" data-row="4" data-action="clear">CLEAR</button>
+              <button type="button" class="kspace" data-row="4" data-key=" ">SPACE</button>
+              <button type="button" class="kfn kenter" data-row="4" data-action="enter">ENTER</button>
+            </div>
+          </div>
+
+          <button id="resizeHandleSE" class="resize-corner" type="button" aria-label="Resize card corner. Or focus the header and press Shift plus arrow keys.">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="21" y1="15" x2="15" y2="21"/><line x1="21" y1="9" x2="9" y2="21"/></svg>
           </button>
-        </div>
-
-        <div class="automask-status">
-          <span id="autoMaskLabel">Masked for privacy</span>
-          <div class="automask-track"><div id="autoMaskBar" class="automask-bar"></div></div>
-        </div>
-
-        <div class="gate-actions">
-          <button id="gateUnlockBtn" class="btn-primary" type="button">Open Fairy Tale ★</button>
-          <button id="gateRiddleBtn" class="btn-ghost" type="button">Riddle</button>
-          <button id="gateKeypadToggle" class="btn-ghost btn-icon-only" type="button" aria-expanded="false" aria-label="Toggle on-screen keypad">⌨</button>
-        </div>
-
-        <p id="gateHint" class="gate-hint" role="note"></p>
-
-        <div id="gateKeypad" class="sleek-keypad" aria-hidden="true">
-          <div class="keypad-row">
-            <button type="button" tabindex="0" data-key="Q">Q</button><button type="button" tabindex="0" data-key="W">W</button>
-            <button type="button" tabindex="0" data-key="E">E</button><button type="button" tabindex="0" data-key="R">R</button>
-            <button type="button" tabindex="0" data-key="T">T</button><button type="button" tabindex="0" data-key="Y">Y</button>
-            <button type="button" tabindex="0" data-key="U">U</button><button type="button" tabindex="0" data-key="I">I</button>
-            <button type="button" tabindex="0" data-key="O">O</button><button type="button" tabindex="0" data-key="P">P</button>
-          </div>
-          <div class="keypad-row">
-            <button type="button" tabindex="0" data-key="A">A</button><button type="button" tabindex="0" data-key="S">S</button>
-            <button type="button" tabindex="0" data-key="D">D</button><button type="button" tabindex="0" data-key="F">F</button>
-            <button type="button" tabindex="0" data-key="G">G</button><button type="button" tabindex="0" data-key="H">H</button>
-            <button type="button" tabindex="0" data-key="J">J</button><button type="button" tabindex="0" data-key="K">K</button>
-            <button type="button" tabindex="0" data-key="L">L</button>
-          </div>
-          <div class="keypad-row">
-            <button type="button" tabindex="0" data-key="Z">Z</button><button type="button" tabindex="0" data-key="X">X</button>
-            <button type="button" tabindex="0" data-key="C">C</button><button type="button" tabindex="0" data-key="V">V</button>
-            <button type="button" tabindex="0" data-key="B">B</button><button type="button" tabindex="0" data-key="N">N</button>
-            <button type="button" tabindex="0" data-key="M">M</button>
-            <button type="button" tabindex="0" class="key-fn" data-action="back" aria-label="Backspace">⌫</button>
-          </div>
-          <div class="keypad-row keypad-bottom">
-            <button type="button" tabindex="0" class="key-fn key-clear" data-action="clear">CLEAR</button>
-            <button type="button" tabindex="0" class="key-space" data-key=" ">SPACE</button>
-            <button type="button" tabindex="0" class="key-fn key-enter" data-action="enter">ENTER ★</button>
-          </div>
+          <div id="resizeHintChip" class="resize-chip" hidden>Drag corner to resize</div>
         </div>
       </div>
-
-      <div class="resize-handle resize-e" data-resize="e" aria-hidden="true"></div>
-      <div class="resize-handle resize-s" data-resize="s" aria-hidden="true"></div>
-      <div class="resize-handle resize-se" data-resize="se" aria-hidden="true"></div>
     </div>
   </section>
 
-  <script src="module1.js"></script>
+  <!-- SCREEN 3 · HEADPHONES -->
+  <section id="screenHeadphones" class="screen story" aria-label="Screening prep">
+    <div class="story-card">
+      <p class="story-eyebrow">STAGE 02 · ACOUSTIC PREP</p>
+      <h1 id="headphonesHeading" class="story-heading" tabindex="-1">Headphones On?</h1>
+      <p class="story-lead">Dim the lights, turn the volume up, and let every note breathe before the curtain rises.</p>
+      <div class="story-actions">
+        <button id="toFeatureBtn" class="btn-primary" type="button"><span>Begin Screening</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        <button class="btn-ghost js-restart" type="button">Lock Vault</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4 · FEATURE SHORT -->
+  <section id="screenFeature" class="screen story" aria-label="Feature short">
+    <div class="story-card wide">
+      <p class="story-eyebrow">STAGE 03 · FEATURE SHORT</p>
+      <h1 id="featureHeading" class="story-heading" tabindex="-1">The Accidental Spark</h1>
+      <div id="featureStage" class="feature-stage"></div>
+      <div class="story-actions">
+        <button id="toTbcBtn" class="btn-primary" type="button"><span>Skip → Continue</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 5 · TO BE CONTINUED -->
+  <section id="screenTbc" class="screen story" aria-label="To be continued">
+    <div class="story-card">
+      <p class="story-eyebrow">INTERMISSION</p>
+      <h1 id="tbcHeading" class="story-heading" tabindex="-1">To Be Continued…</h1>
+      <p class="story-lead">The first reel ends here. The real story is waiting inside the hardcover pages ahead.</p>
+      <div class="story-actions">
+        <button id="toChapterOneBtn" class="btn-primary" type="button"><span>Enter Chapter One</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 6 · CHAPTER ONE -->
+  <section id="screenChapterOne" class="screen story" aria-label="Chapter one teaser">
+    <div class="story-card">
+      <p class="story-eyebrow">CHAPTER ONE · COMING NEXT</p>
+      <h1 id="chapterOneHeading" class="story-heading" tabindex="-1">The Velvet Parcel</h1>
+      <p class="story-lead">A crimson wax seal, a handwritten diary and thirty-two interactive keepsakes arrive in Module 2.</p>
+      <div class="story-actions"><button class="btn-primary js-restart" type="button">Start Over</button></div>
+    </div>
+  </section>
+</div>
+
+<script src="./module1.js" onerror="window.__sasAssetFail&&window.__sasAssetFail()"></script>
 </body>
 </html>
