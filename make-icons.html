@@ -1,95 +1,329 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SAS Asset Generator</title>
-<style>
-  body{margin:0;padding:20px;background:#0b0714;color:#fdf3df;font-family:system-ui,sans-serif}
-  h1{color:#f0c975;margin:0 0 6px;font-size:1.3rem}
-  p.note{color:#bfb2ce;font-size:.86rem;line-height:1.5}
-  .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px}
-  .box{background:#160e28;border:1px solid rgba(240,201,117,.35);border-radius:12px;padding:12px}
-  canvas{display:block;max-width:100%;height:auto;border-radius:8px;background:#0b0714}
-  .box b{display:block;margin:8px 0 6px;font-size:.8rem;color:#f0c975;word-break:break-all}
-  button{min-height:44px;background:linear-gradient(135deg,#f0c975,#e88ca5);color:#0b0714;border:none;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;touch-action:manipulation}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAS — Studio Asset Generator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0714;
+      --card: #160e28;
+      --gold: #f0c975;
+      --rose: #e88ca5;
+      --ink: #fdf3df;
+      --slate: #bfb2ce;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      color: var(--gold);
+      font-size: 1.75rem;
+    }
+    p { margin: 0; color: var(--slate); line-height: 1.5; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(240, 201, 117, 0.28);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .card.wide { grid-column: 1 / -1; }
+    .label {
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+    canvas, .svg-preview {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(191, 178, 206, 0.2);
+      background: #0b0714;
+    }
+    .svg-preview {
+      width: 192px;
+      height: 192px;
+      display: block;
+    }
+    button {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      color: #0b0714;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.98); }
+  </style>
 </head>
 <body>
-<h1>Secret Animation Studios — Asset Generator</h1>
-<p class="note"><b>Tap each Download button one at a time.</b> Browsers block bulk automatic downloads, so there is no auto-download. After all four save, upload them to the repo with <em>Add file → Upload files</em>.</p>
-<div id="row" class="row"></div>
-<script>
-(() => {
-  function crest(x, cx, cy, s) {
-    x.save(); x.translate(cx, cy); x.scale(s, s);
-    const g = x.createLinearGradient(-150, -150, 150, 150);
-    g.addColorStop(0, '#fdf3df'); g.addColorStop(.5, '#f0c975'); g.addColorStop(1, '#e88ca5');
-    x.fillStyle = g; x.beginPath();
-    [[0,-174],[16,-122],[58,-122],[24,-94],[36,-52],[0,-76],[-36,-52],[-24,-94],[-58,-122],[-16,-122]]
-      .forEach(([px,py],i)=> i?x.lineTo(px,py):x.moveTo(px,py));
-    x.closePath(); x.fill();
-    x.strokeStyle = g; x.lineJoin = 'round'; x.lineCap = 'round'; x.lineWidth = 11;
-    x.beginPath();
-    x.moveTo(-130,126); x.lineTo(-130,14); x.lineTo(-98,-26); x.lineTo(-66,14); x.lineTo(-66,126);
-    x.moveTo(-52,126); x.lineTo(-52,-42); x.lineTo(0,-100); x.lineTo(52,-42); x.lineTo(52,126);
-    x.moveTo(66,126); x.lineTo(66,14); x.lineTo(98,-26); x.lineTo(130,14); x.lineTo(130,126);
-    x.stroke();
-    x.lineWidth = 12; x.beginPath(); x.moveTo(-158,126); x.lineTo(158,126); x.stroke();
-    x.lineWidth = 7;  x.beginPath(); x.moveTo(-158,64); x.quadraticCurveTo(0,-106,160,-30); x.stroke();
-    x.restore();
-  }
-  function icon(size, scale) {
-    const cv = document.createElement('canvas'); cv.width = cv.height = size;
-    const x = cv.getContext('2d');
-    x.fillStyle = '#0b0714'; x.fillRect(0,0,size,size);
-    if (scale > .8) {
-      const r = x.createRadialGradient(size/2, size*.38, size*.05, size/2, size/2, size*.65);
-      r.addColorStop(0,'rgba(22,14,40,.95)'); r.addColorStop(1,'rgba(11,7,20,0)');
-      x.fillStyle = r; x.fillRect(0,0,size,size);
+  <div class="wrap">
+    <h1>Secret Animation Studios — Asset Generator</h1>
+    <p>Tap each button below to download the 5 required studio assets, then upload all 5 files to the root of your <code>SAS_masterpiece</code> GitHub repository.</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="label">icon.svg (Vector)</span>
+        <div id="svgPreviewMount" class="svg-preview"></div>
+        <button type="button" id="dlSvg">Download icon.svg</button>
+      </div>
+
+      <div class="card">
+        <span class="label">icon-192.png (192×192)</span>
+        <canvas id="c192" width="192" height="192"></canvas>
+        <button type="button" id="dl192">Download icon-192.png</button>
+      </div>
+
+      <div class="card">
+        <span class="label">icon-512.png (512×512)</span>
+        <canvas id="c512" width="512" height="512" style="width:192px;height:192px;"></canvas>
+        <button type="button" id="dl512">Download icon-512.png</button>
+      </div>
+
+      <div class="card">
+        <span class="label">icon-512-maskable.png (512×512 safe-zone)</span>
+        <canvas id="cMask" width="512" height="512" style="width:192px;height:192px;"></canvas>
+        <button type="button" id="dlMask">Download icon-512-maskable.png</button>
+      </div>
+
+      <div class="card wide">
+        <span class="label">og-preview.png (1200×630)</span>
+        <canvas id="cOg" width="1200" height="630"></canvas>
+        <button type="button" id="dlOg">Download og-preview.png</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ICON_SVG_MARKUP = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Secret Animation Studios Crest">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#1e1336" />
+      <stop offset="100%" stop-color="#0b0714" />
+    </radialGradient>
+    <linearGradient id="crestGrad" x1="15%" y1="12%" x2="85%" y2="88%">
+      <stop offset="0%" stop-color="#f0c975" />
+      <stop offset="100%" stop-color="#e88ca5" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bgGlow)" />
+  <circle cx="256" cy="256" r="204" fill="none" stroke="url(#crestGrad)" stroke-width="8" opacity="0.55" />
+  <circle cx="256" cy="256" r="186" fill="none" stroke="#f0c975" stroke-width="2" opacity="0.28" />
+  <path d="M256 98 L278 164 L344 186 L278 208 L256 274 L234 208 L168 186 L234 164 Z" fill="url(#crestGrad)" />
+  <path d="M148 378 H364 V334 L334 308 V340 H298 V276 L256 244 L214 276 V340 H178 V308 L148 334 Z" fill="url(#crestGrad)" opacity="0.94" />
+  <path d="M236 378 V338 C236 326 245 318 256 318 C267 318 276 326 276 338 V378 Z" fill="#0b0714" />
+</svg>`;
+
+    document.getElementById('svgPreviewMount').innerHTML = ICON_SVG_MARKUP;
+
+    function drawCrest(ctx, cx, cy, size) {
+      const s = size / 512;
+      ctx.save();
+      ctx.translate(cx - 256 * s, cy - 256 * s);
+      ctx.scale(s, s);
+
+      const grad = ctx.createLinearGradient(80, 60, 430, 450);
+      grad.addColorStop(0, '#f0c975');
+      grad.addColorStop(1, '#e88ca5');
+
+      // Outer & inner crest rings
+      ctx.strokeStyle = grad;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(256, 256, 204, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#f0c975';
+      ctx.globalAlpha = 0.28;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(256, 256, 186, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Guiding Star
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(256, 98);
+      ctx.lineTo(278, 164);
+      ctx.lineTo(344, 186);
+      ctx.lineTo(278, 208);
+      ctx.lineTo(256, 274);
+      ctx.lineTo(234, 208);
+      ctx.lineTo(168, 186);
+      ctx.lineTo(234, 164);
+      ctx.closePath();
+      ctx.fill();
+
+      // Studio Castle
+      ctx.globalAlpha = 0.94;
+      ctx.beginPath();
+      ctx.moveTo(148, 378);
+      ctx.lineTo(364, 378);
+      ctx.lineTo(364, 334);
+      ctx.lineTo(334, 308);
+      ctx.lineTo(334, 340);
+      ctx.lineTo(298, 340);
+      ctx.lineTo(298, 276);
+      ctx.lineTo(256, 244);
+      ctx.lineTo(214, 276);
+      ctx.lineTo(214, 340);
+      ctx.lineTo(178, 340);
+      ctx.lineTo(178, 308);
+      ctx.lineTo(148, 334);
+      ctx.closePath();
+      ctx.fill();
+
+      // Archway cutout
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#0b0714';
+      ctx.beginPath();
+      ctx.moveTo(236, 378);
+      ctx.lineTo(236, 338);
+      ctx.quadraticCurveTo(236, 318, 256, 318);
+      ctx.quadraticCurveTo(276, 318, 276, 338);
+      ctx.lineTo(276, 378);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
     }
-    crest(x, size/2, size/2, (size/512)*scale);
-    return cv;
-  }
-  function og() {
-    const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 630;
-    const x = cv.getContext('2d');
-    const bg = x.createRadialGradient(600,260,40,600,315,760);
-    bg.addColorStop(0,'#160e28'); bg.addColorStop(1,'#0b0714');
-    x.fillStyle = bg; x.fillRect(0,0,1200,630);
-    x.strokeStyle = 'rgba(240,201,117,.35)'; x.lineWidth = 3; x.strokeRect(28,28,1144,574);
-    crest(x, 280, 320, .8);
-    x.fillStyle = '#f0c975'; x.font = '700 21px system-ui, sans-serif';
-    x.fillText('SECRET ANIMATION STUDIOS', 470, 250);
-    x.fillStyle = '#fdf3df'; x.font = '700 48px Georgia, serif';
-    x.fillText('Project Moonlit Whispers', 470, 318);
-    x.fillStyle = '#e88ca5'; x.font = '500 25px system-ui, sans-serif';
-    x.fillText('Unlock the Private Vault to Begin', 470, 372);
-    return cv;
-  }
-  const assets = [
-    ['icon-192.png', icon(192,.96)],
-    ['icon-512.png', icon(512,.96)],
-    ['icon-512-maskable.png', icon(512,.72)],
-    ['og-preview.png', og()]
-  ];
-  const row = document.getElementById('row');
-  assets.forEach(([name, cv]) => {
-    const box = document.createElement('div'); box.className = 'box';
-    cv.style.width = cv.width > 512 ? '340px' : '150px';
-    const label = document.createElement('b'); label.textContent = name + ' · ' + cv.width + '×' + cv.height;
-    const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Download';
-    btn.addEventListener('click', () => {
-      cv.toBlob(b => {
-        if (!b) return;
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(b); a.download = name; a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+
+    function renderSquareIcon(canvas, maskable) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      if (maskable) {
+        // Solid #0b0714 field with crest inside 80% safe zone
+        ctx.fillStyle = '#0b0714';
+        ctx.fillRect(0, 0, w, h);
+        drawCrest(ctx, w / 2, h / 2, w * 0.78);
+      } else {
+        const bg = ctx.createRadialGradient(w * 0.5, h * 0.42, w * 0.05, w * 0.5, h * 0.5, w * 0.65);
+        bg.addColorStop(0, '#1e1336');
+        bg.addColorStop(1, '#0b0714');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        drawCrest(ctx, w / 2, h / 2, w * 0.94);
+      }
+    }
+
+    function renderOgPreview(canvas) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#0b0714');
+      bg.addColorStop(0.55, '#160e28');
+      bg.addColorStop(1, '#0d0719');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Soft ambient glows
+      const g1 = ctx.createRadialGradient(260, 315, 20, 260, 315, 320);
+      g1.addColorStop(0, 'rgba(240, 201, 117, 0.22)');
+      g1.addColorStop(1, 'rgba(11, 7, 20, 0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, w, h);
+
+      const g2 = ctx.createRadialGradient(960, 180, 20, 960, 180, 340);
+      g2.addColorStop(0, 'rgba(232, 140, 165, 0.18)');
+      g2.addColorStop(1, 'rgba(11, 7, 20, 0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, w, h);
+
+      // Inner gold frame (14px inset -> 1172x602)
+      ctx.strokeStyle = 'rgba(240, 201, 117, 0.36)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(14, 14, w - 28, h - 28);
+
+      // Crest on the left
+      drawCrest(ctx, 255, 315, 340);
+
+      // Typography (48px Georgia at x=470 fits cleanly inside 1172px border)
+      ctx.fillStyle = '#f0c975';
+      ctx.font = '600 18px sans-serif';
+      ctx.fillText('FEATURE PRESENTATION · MODULE 1', 470, 232);
+
+      ctx.fillStyle = '#fdf3df';
+      ctx.font = '600 48px Georgia, serif';
+      ctx.fillText('Secret Animation Studios', 470, 304);
+
+      ctx.fillStyle = '#e88ca5';
+      ctx.font = 'italic 34px Georgia, serif';
+      ctx.fillText('Moonlit Whispers', 470, 362);
+
+      ctx.fillStyle = '#bfb2ce';
+      ctx.font = '400 22px sans-serif';
+      ctx.fillText('Step past the lantern gate into an intimate animated short.', 470, 422);
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function downloadCanvas(canvas, filename) {
+      canvas.toBlob((blob) => {
+        if (blob) triggerDownload(blob, filename);
       }, 'image/png');
+    }
+
+    const c192 = document.getElementById('c192');
+    const c512 = document.getElementById('c512');
+    const cMask = document.getElementById('cMask');
+    const cOg = document.getElementById('cOg');
+
+    renderSquareIcon(c192, false);
+    renderSquareIcon(c512, false);
+    renderSquareIcon(cMask, true);
+    renderOgPreview(cOg);
+
+    document.getElementById('dlSvg').addEventListener('click', () => {
+      const blob = new Blob([ICON_SVG_MARKUP], { type: 'image/svg+xml;charset=utf-8' });
+      triggerDownload(blob, 'icon.svg');
     });
-    box.append(cv, label, btn); row.appendChild(box);
-  });
-})();
-</script>
+    document.getElementById('dl192').addEventListener('click', () => downloadCanvas(c192, 'icon-192.png'));
+    document.getElementById('dl512').addEventListener('click', () => downloadCanvas(c512, 'icon-512.png'));
+    document.getElementById('dlMask').addEventListener('click', () => downloadCanvas(cMask, 'icon-512-maskable.png'));
+    document.getElementById('dlOg').addEventListener('click', () => downloadCanvas(cOg, 'og-preview.png'));
+  </script>
 </body>
 </html>
