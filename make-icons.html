@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SAS Asset Generator</title>
+<style>
+  body{margin:0;padding:20px;background:#0b0714;color:#fdf3df;font-family:system-ui,sans-serif}
+  h1{color:#f0c975;margin:0 0 6px;font-size:1.3rem}
+  p.note{color:#bfb2ce;font-size:.86rem;line-height:1.5}
+  .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px}
+  .box{background:#160e28;border:1px solid rgba(240,201,117,.35);border-radius:12px;padding:12px}
+  canvas{display:block;max-width:100%;height:auto;border-radius:8px;background:#0b0714}
+  .box b{display:block;margin:8px 0 6px;font-size:.8rem;color:#f0c975;word-break:break-all}
+  button{min-height:44px;background:linear-gradient(135deg,#f0c975,#e88ca5);color:#0b0714;border:none;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;touch-action:manipulation}
+</style>
+</head>
+<body>
+<h1>Secret Animation Studios — Asset Generator</h1>
+<p class="note"><b>Tap each Download button one at a time.</b> Browsers block bulk automatic downloads, so there is no auto-download. After all four save, upload them to the repo with <em>Add file → Upload files</em>.</p>
+<div id="row" class="row"></div>
+<script>
+(() => {
+  function crest(x, cx, cy, s) {
+    x.save(); x.translate(cx, cy); x.scale(s, s);
+    const g = x.createLinearGradient(-150, -150, 150, 150);
+    g.addColorStop(0, '#fdf3df'); g.addColorStop(.5, '#f0c975'); g.addColorStop(1, '#e88ca5');
+    x.fillStyle = g; x.beginPath();
+    [[0,-174],[16,-122],[58,-122],[24,-94],[36,-52],[0,-76],[-36,-52],[-24,-94],[-58,-122],[-16,-122]]
+      .forEach(([px,py],i)=> i?x.lineTo(px,py):x.moveTo(px,py));
+    x.closePath(); x.fill();
+    x.strokeStyle = g; x.lineJoin = 'round'; x.lineCap = 'round'; x.lineWidth = 11;
+    x.beginPath();
+    x.moveTo(-130,126); x.lineTo(-130,14); x.lineTo(-98,-26); x.lineTo(-66,14); x.lineTo(-66,126);
+    x.moveTo(-52,126); x.lineTo(-52,-42); x.lineTo(0,-100); x.lineTo(52,-42); x.lineTo(52,126);
+    x.moveTo(66,126); x.lineTo(66,14); x.lineTo(98,-26); x.lineTo(130,14); x.lineTo(130,126);
+    x.stroke();
+    x.lineWidth = 12; x.beginPath(); x.moveTo(-158,126); x.lineTo(158,126); x.stroke();
+    x.lineWidth = 7;  x.beginPath(); x.moveTo(-158,64); x.quadraticCurveTo(0,-106,160,-30); x.stroke();
+    x.restore();
+  }
+  function icon(size, scale) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = size;
+    const x = cv.getContext('2d');
+    x.fillStyle = '#0b0714'; x.fillRect(0,0,size,size);
+    if (scale > .8) {
+      const r = x.createRadialGradient(size/2, size*.38, size*.05, size/2, size/2, size*.65);
+      r.addColorStop(0,'rgba(22,14,40,.95)'); r.addColorStop(1,'rgba(11,7,20,0)');
+      x.fillStyle = r; x.fillRect(0,0,size,size);
+    }
+    crest(x, size/2, size/2, (size/512)*scale);
+    return cv;
+  }
+  function og() {
+    const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 630;
+    const x = cv.getContext('2d');
+    const bg = x.createRadialGradient(600,260,40,600,315,760);
+    bg.addColorStop(0,'#160e28'); bg.addColorStop(1,'#0b0714');
+    x.fillStyle = bg; x.fillRect(0,0,1200,630);
+    x.strokeStyle = 'rgba(240,201,117,.35)'; x.lineWidth = 3; x.strokeRect(28,28,1144,574);
+    crest(x, 280, 320, .8);
+    x.fillStyle = '#f0c975'; x.font = '700 21px system-ui, sans-serif';
+    x.fillText('SECRET ANIMATION STUDIOS', 470, 250);
+    x.fillStyle = '#fdf3df'; x.font = '700 48px Georgia, serif';
+    x.fillText('Project Moonlit Whispers', 470, 318);
+    x.fillStyle = '#e88ca5'; x.font = '500 25px system-ui, sans-serif';
+    x.fillText('Unlock the Private Vault to Begin', 470, 372);
+    return cv;
+  }
+  const assets = [
+    ['icon-192.png', icon(192,.96)],
+    ['icon-512.png', icon(512,.96)],
+    ['icon-512-maskable.png', icon(512,.72)],
+    ['og-preview.png', og()]
+  ];
+  const row = document.getElementById('row');
+  assets.forEach(([name, cv]) => {
+    const box = document.createElement('div'); box.className = 'box';
+    cv.style.width = cv.width > 512 ? '340px' : '150px';
+    const label = document.createElement('b'); label.textContent = name + ' · ' + cv.width + '×' + cv.height;
+    const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Download';
+    btn.addEventListener('click', () => {
+      cv.toBlob(b => {
+        if (!b) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(b); a.download = name; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      }, 'image/png');
+    });
+    box.append(cv, label, btn); row.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>
