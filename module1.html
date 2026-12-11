@@ -146,4 +146,403 @@
       <div class="boot-invite-emblem" aria-hidden="true">
         <span class="boot-pulse-ring ring-a"></span>
         <span class="boot-pulse-ring ring-b"></span>
-        <svg class="
+        <svg class="boot-keyhole-svg" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="34" stroke="url(#inviteGrad)" stroke-width="1.4" opacity="0.65" />
+          <path d="M40 16 L44.5 31.5 L60 36 L44.5 40.5 L40 56 L35.5 40.5 L20 36 L35.5 31.5 Z" fill="url(#inviteGrad)" opacity="0.92" />
+          <path d="M36.5 46 L43.5 46 L45.5 60 L34.5 60 Z" fill="url(#inviteGrad)" opacity="0.72" />
+          <defs>
+            <linearGradient id="inviteGrad" x1="10" y1="10" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f7dfb0" />
+              <stop offset="100%" stop-color="#e3a3b7" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="boot-invite-label">Touch to begin</span>
+      <span class="boot-invite-sub">Best with sound on</span>
+    </div>
+
+    <!-- Animated studio ident stage -->
+    <div id="bootIdent" class="boot-ident" aria-hidden="true">
+      <div class="boot-ribbons" aria-hidden="true">
+        <span class="boot-ribbon r1"></span>
+        <span class="boot-ribbon r2"></span>
+        <span class="boot-ribbon r3"></span>
+        <span class="boot-ribbon r4"></span>
+        <span class="boot-ribbon r5"></span>
+        <span class="boot-ribbon r6"></span>
+      </div>
+
+      <div class="boot-crest-wrap">
+        <svg class="boot-crest-svg" viewBox="0 0 180 180" fill="none">
+          <defs>
+            <linearGradient id="bootCrestStroke" x1="12%" y1="8%" x2="88%" y2="92%">
+              <stop offset="0%" stop-color="#f7dfb0" />
+              <stop offset="52%" stop-color="#d9b26f" />
+              <stop offset="100%" stop-color="#e3a3b7" />
+            </linearGradient>
+            <linearGradient id="bootCrestFill" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f7dfb0" stop-opacity="0.30" />
+              <stop offset="100%" stop-color="#e3a3b7" stop-opacity="0.10" />
+            </linearGradient>
+          </defs>
+          <!-- Bloom fills fade in after stroke lock -->
+          <path class="crest-bloom" d="M90 26 L101 66 L141 77 L101 88 L90 128 L79 88 L39 77 L79 66 Z" fill="url(#bootCrestFill)" />
+          <path class="crest-bloom" d="M46 138 L46 112 L62 98 L62 112 L74 102 L74 86 L90 74 L106 86 L106 102 L118 112 L118 98 L134 112 L134 138 L104 138 L104 121 A14 14 0 0 0 76 121 L76 138 Z" fill="url(#bootCrestFill)" />
+          <!-- Unified 180x180 draw-on strokes -->
+          <circle class="crest-draw crest-ring-outer" pathLength="1" cx="90" cy="90" r="78" stroke="url(#bootCrestStroke)" />
+          <circle class="crest-draw crest-ring-inner" pathLength="1" cx="90" cy="90" r="68" stroke="url(#bootCrestStroke)" />
+          <path class="crest-draw crest-star" pathLength="1" d="M90 26 L101 66 L141 77 L101 88 L90 128 L79 88 L39 77 L79 66 Z" stroke="url(#bootCrestStroke)" />
+          <path class="crest-draw crest-arch" pathLength="1" d="M46 138 L46 112 L62 98 L62 112 L74 102 L74 86 L90 74 L106 86 L106 102 L118 112 L118 98 L134 112 L134 138 L104 138 L104 121 A14 14 0 0 0 76 121 L76 138 Z" stroke="url(#bootCrestStroke)" />
+        </svg>
+        <div class="boot-crest-glint" aria-hidden="true"></div>
+      </div>
+
+      <div class="boot-wordmark">
+        <h1 id="bootHeading" class="boot-title" tabindex="-1">
+          <span class="boot-word w1">SECRET</span>
+          <span class="boot-word w2">ANIMATION</span>
+          <span class="boot-word w3">STUDIOS</span>
+        </h1>
+        <p class="boot-tagline">presents · a private screening</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 2: PASSPHRASE GATE
+       ====================================================================== -->
+  <section id="screenGate" class="screen screen-gate" aria-labelledby="gateHeading" aria-hidden="true" inert>
+    <div id="gateStage" class="gate-stage">
+      <!-- Desktop >=1024px studio editorial column -->
+      <aside class="studio-panel" aria-hidden="true">
+        <span class="studio-badge">PRIVATE ARCHIVE · REEL 01</span>
+        <h2 class="studio-panel-title">Every story begins with a whispered key.</h2>
+        <p class="studio-panel-copy">
+          Unseal the projection vault using a cherished name or the date our chapter opened.
+          Use the custom cipher keypad or your keyboard to enter.
+        </p>
+        <div class="studio-panel-meta">
+          <span>FORMAT · 24FPS DIGITAL</span>
+          <span>SOUND · STEREO</span>
+        </div>
+      </aside>
+
+      <!-- Interactive vault column (flex-row in landscape when keypad docked) -->
+      <div id="vaultColumn" class="vault-column">
+        <div id="gateWrapper" class="gate-wrapper">
+          <div id="gateCard" class="gate-card">
+            <!-- Dynamic glass refraction highlight -->
+            <div class="glass-refraction" aria-hidden="true"></div>
+
+            <!-- Vault-door identity: SVG guilloché etch + 4 corner rivets -->
+            <svg class="vault-guilloche" viewBox="0 0 420 260" preserveAspectRatio="none" aria-hidden="true">
+              <ellipse cx="210" cy="130" rx="188" ry="104" />
+              <ellipse cx="210" cy="130" rx="172" ry="90" />
+              <ellipse cx="210" cy="130" rx="156" ry="76" />
+              <line x1="22" y1="130" x2="398" y2="130" />
+              <line x1="210" y1="20" x2="210" y2="240" />
+            </svg>
+            <div class="vault-rivets" aria-hidden="true">
+              <span class="rivet rivet-tl"></span>
+              <span class="rivet rivet-tr"></span>
+              <span class="rivet rivet-bl"></span>
+              <span class="rivet rivet-br"></span>
+            </div>
+
+            <!-- Non-glass motion child owns .haptic-pulse & .shake -->
+            <div id="cardMotion" class="card-motion">
+              <!-- Vault header drag bar -->
+              <header id="gateDragBar" class="vault-header" title="Drag to move · Double-tap to reset">
+                <div class="vault-header-left">
+                  <span class="vault-dot" aria-hidden="true"></span>
+                  <span class="vault-label">SAS · VAULT GATE</span>
+                </div>
+                <div class="vault-grip" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+              </header>
+
+              <!-- Scrollable card body -->
+              <div id="gateBody" class="gate-body">
+                <p class="gate-kicker">AUTHENTICATION REQUIRED</p>
+                <h1 id="gateHeading" class="gate-title" tabindex="-1">Unlock Your Story</h1>
+                <p class="gate-subtitle">Whisper the passphrase to raise the curtain.</p>
+
+                <!-- Resume banner when previously verified -->
+                <div id="resumeBanner" class="resume-banner" hidden>
+                  <span>Vault previously unsealed.</span>
+                  <div class="resume-actions">
+                    <button id="resumeFeatureBtn" class="btn-chip btn-chip-gold" type="button">Resume</button>
+                    <button id="startOverBtn" class="btn-chip" type="button">Start over</button>
+                  </div>
+                </div>
+
+                <!-- Magic passphrase input shell (real DOM #magicCaret, Part 5) -->
+                <div id="magicInputShell" class="magic-input-shell" role="group" aria-label="Passphrase entry">
+                  <input
+                    id="gateInput"
+                    class="gate-input-native"
+                    type="text"
+                    maxlength="42"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    inputmode="none"
+                    enterkeyhint="go"
+                    readonly
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                    aria-label="Passphrase"
+                  />
+                  <div id="magicVisualText" class="magic-visual-text" aria-hidden="true">
+                    <span id="magicCaret" class="magic-caret"></span>
+                    <span class="is-placeholder">Enter passphrase…</span>
+                  </div>
+                  <button
+                    id="toggleRevealBtn"
+                    class="input-icon-btn"
+                    type="button"
+                    aria-label="Show passphrase"
+                    aria-pressed="false"
+                    title="Show or hide passphrase"
+                  >
+                    <svg class="icon-eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <svg class="icon-eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.2 0-10-7-10-7a18.4 18.4 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c6.2 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>
+                  </button>
+                </div>
+
+                <!-- Stateful auto-mask status row -->
+                <div id="autoMaskRow" class="auto-mask-row" aria-live="off" hidden>
+                  <span id="autoMaskLabel" class="auto-mask-label">Masked</span>
+                  <div class="auto-mask-bar" aria-hidden="true">
+                    <div id="autoMaskFill" class="auto-mask-fill"></div>
+                  </div>
+                </div>
+
+                <!-- Input meta row (collapses cleanly when riddleCounter is hidden) -->
+                <div id="inputMetaRow" class="input-meta-row" hidden>
+                  <span id="riddleCounter" class="riddle-counter" hidden>Riddle 1/3</span>
+                </div>
+
+                <!-- Live feedback & riddle display -->
+                <p id="gateStatus" class="gate-status" role="status" aria-live="polite"></p>
+                <p id="gateHint" class="gate-hint" role="status" aria-live="polite" hidden></p>
+
+                <!-- Primary CTA & secondary controls -->
+                <div class="gate-actions">
+                  <button id="unlockBtn" class="btn-primary gate-unlock-cta" type="button">
+                    <span>Unlock Story</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.6-1.7"></path></svg>
+                  </button>
+                  <div class="gate-secondary-row">
+                    <button id="riddleBtn" class="btn-secondary" type="button">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6 12 2"></polygon></svg>
+                      <span>Riddle</span>
+                    </button>
+                    <button id="keypadToggleBtn" class="btn-secondary" type="button" aria-expanded="false" aria-controls="customKeypad">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="6" y1="9" x2="6.01" y2="9"></line><line x1="10" y1="9" x2="10.01" y2="9"></line><line x1="14" y1="9" x2="14.01" y2="9"></line><line x1="18" y1="9" x2="18.01" y2="9"></line><line x1="8" y1="15" x2="16" y2="15"></line></svg>
+                      <span>Keypad</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Edge resize handles -->
+            <div id="resizeE" class="resize-handle resize-e" aria-hidden="true"></div>
+            <div id="resizeS" class="resize-handle resize-s" aria-hidden="true"></div>
+            <div id="resizeSE" class="resize-handle resize-se" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Custom cipher keypad (Part 5: single-row 10-key numeric strip) -->
+        <div id="customKeypad" class="custom-keypad" role="group" aria-label="Custom cipher keypad" aria-hidden="true" hidden>
+          <div class="kp-num-row">
+            <button type="button" class="kp-key kp-key-num" data-key="1" data-row="0">1</button>
+            <button type="button" class="kp-key kp-key-num" data-key="2" data-row="0">2</button>
+            <button type="button" class="kp-key kp-key-num" data-key="3" data-row="0">3</button>
+            <button type="button" class="kp-key kp-key-num" data-key="4" data-row="0">4</button>
+            <button type="button" class="kp-key kp-key-num" data-key="5" data-row="0">5</button>
+            <button type="button" class="kp-key kp-key-num" data-key="6" data-row="0">6</button>
+            <button type="button" class="kp-key kp-key-num" data-key="7" data-row="0">7</button>
+            <button type="button" class="kp-key kp-key-num" data-key="8" data-row="0">8</button>
+            <button type="button" class="kp-key kp-key-num" data-key="9" data-row="0">9</button>
+            <button type="button" class="kp-key kp-key-num" data-key="0" data-row="0">0</button>
+          </div>
+
+          <div class="kp-divider" aria-hidden="true"></div>
+
+          <div class="kp-row">
+            <button type="button" class="kp-key" data-key="q" data-row="1">Q</button>
+            <button type="button" class="kp-key" data-key="w" data-row="1">W</button>
+            <button type="button" class="kp-key" data-key="e" data-row="1">E</button>
+            <button type="button" class="kp-key" data-key="r" data-row="1">R</button>
+            <button type="button" class="kp-key" data-key="t" data-row="1">T</button>
+            <button type="button" class="kp-key" data-key="y" data-row="1">Y</button>
+            <button type="button" class="kp-key" data-key="u" data-row="1">U</button>
+            <button type="button" class="kp-key" data-key="i" data-row="1">I</button>
+            <button type="button" class="kp-key" data-key="o" data-row="1">O</button>
+            <button type="button" class="kp-key" data-key="p" data-row="1">P</button>
+          </div>
+
+          <div class="kp-row kp-row-mid">
+            <button type="button" class="kp-key" data-key="a" data-row="2">A</button>
+            <button type="button" class="kp-key" data-key="s" data-row="2">S</button>
+            <button type="button" class="kp-key" data-key="d" data-row="2">D</button>
+            <button type="button" class="kp-key" data-key="f" data-row="2">F</button>
+            <button type="button" class="kp-key" data-key="g" data-row="2">G</button>
+            <button type="button" class="kp-key" data-key="h" data-row="2">H</button>
+            <button type="button" class="kp-key" data-key="j" data-row="2">J</button>
+            <button type="button" class="kp-key" data-key="k" data-row="2">K</button>
+            <button type="button" class="kp-key" data-key="l" data-row="2">L</button>
+          </div>
+
+          <div class="kp-row">
+            <button type="button" class="kp-key" data-key="z" data-row="3">Z</button>
+            <button type="button" class="kp-key" data-key="x" data-row="3">X</button>
+            <button type="button" class="kp-key" data-key="c" data-row="3">C</button>
+            <button type="button" class="kp-key" data-key="v" data-row="3">V</button>
+            <button type="button" class="kp-key" data-key="b" data-row="3">B</button>
+            <button type="button" class="kp-key" data-key="n" data-row="3">N</button>
+            <button type="button" class="kp-key" data-key="m" data-row="3">M</button>
+            <button type="button" class="kp-key kp-key-wide" data-action="back" data-row="3" aria-label="Backspace">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z"></path><line x1="12" y1="9.5" x2="17" y2="14.5"></line><line x1="17" y1="9.5" x2="12" y2="14.5"></line></svg>
+            </button>
+          </div>
+
+          <div class="kp-row kp-row-bottom">
+            <button type="button" class="kp-key kp-key-fn" data-action="clear" data-row="4">Clear</button>
+            <button type="button" class="kp-key kp-key-space" data-action="space" data-row="4">Space</button>
+            <button type="button" class="kp-key kp-key-enter" data-action="enter" data-row="4">Unlock</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 3: HEADPHONES BEAT
+       ====================================================================== -->
+  <section id="screenHeadphones" class="screen screen-headphones" aria-labelledby="headphonesHeading" aria-hidden="true" inert>
+    <div class="headphones-inner">
+      <div class="headphones-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 15a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M3 15a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"></path></svg>
+      </div>
+      <p class="headphones-kicker">CURTAIN RISING</p>
+      <h1 id="headphonesHeading" class="headphones-title" tabindex="-1">Best Experienced with Headphones</h1>
+      <p class="headphones-sub">Dim the room and let the score carry you in.</p>
+      <div class="beat-track" aria-hidden="true">
+        <div class="beat-fill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN 4: FEATURE SHORT TERMINAL
+       ====================================================================== -->
+  <section id="screenFeature" class="screen screen-feature" aria-labelledby="featureHeading" aria-hidden="true" inert>
+    <div class="feature-inner">
+      <header class="feature-header">
+        <p class="feature-kicker">MODULE I · FEATURE SHORT</p>
+        <h1 id="featureHeading" class="feature-title" tabindex="-1">Moonlit Whispers</h1>
+      </header>
+      <div id="featureStage" class="feature-stage"></div>
+      <footer class="feature-footer">
+        <button id="endScreeningBtn" class="btn-secondary end-screening-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+          <span>End Screening</span>
+        </button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       INSTALL-AT-EXIT CEREMONY MODAL (Part 4)
+       ====================================================================== -->
+  <div id="exitModal" class="exit-modal" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle" hidden>
+    <div class="exit-modal-backdrop" id="exitModalBackdrop"></div>
+    <div class="exit-modal-card">
+      <!-- Step 1: Ask -->
+      <div id="exitStepAsk" class="exit-step">
+        <p class="exit-kicker">PRIVATE ARCHIVE</p>
+        <h2 id="exitModalTitle" class="exit-title" tabindex="-1">Keep this screening close?</h2>
+        <p class="exit-copy">
+          Add Secret Animation Studios to your home screen for one-tap, full-screen private screenings anytime.
+        </p>
+        <div class="exit-actions">
+          <button id="exitInstallYesBtn" class="btn-primary" type="button">Add to Home Screen</button>
+          <button id="exitInstallNoBtn" class="btn-secondary" type="button">Just Close</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Native PWA install confirmation -->
+      <div id="exitStepConfirm" class="exit-step" hidden>
+        <p class="exit-kicker">ONE TAP AWAY</p>
+        <h2 class="exit-title">Ready to install</h2>
+        <p class="exit-copy">
+          Confirm the browser prompt below to save Secret Animation Studios right to your home screen.
+        </p>
+        <div class="exit-actions">
+          <button id="exitTriggerPromptBtn" class="btn-primary" type="button">Install Now</button>
+          <button id="exitSkipConfirmBtn" class="btn-secondary" type="button">Close Instead</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Honest iOS / manual Add-to-Home-Screen guide -->
+      <div id="exitStepGuide" class="exit-step" hidden>
+        <p class="exit-kicker">HOME SCREEN GUIDE</p>
+        <h2 class="exit-title">Add to Home Screen</h2>
+        <div class="exit-guide-visual" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <polyline points="7 8 12 3 17 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <p id="exitGuideCopy" class="exit-copy">
+          Tap the <strong>Share</strong> icon in your browser bar, then choose <strong>Add to Home Screen</strong>.
+        </p>
+        <div class="exit-actions">
+          <button id="exitGuideDoneBtn" class="btn-primary" type="button">Done — Close Screening</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       CLOSING CURTAIN OVERLAY (Part 4: Browser collapse & PWA projector)
+       ====================================================================== -->
+  <div id="curtainClosing" class="curtain-closing" data-closing-mode="browser" aria-hidden="true" hidden>
+    <div class="curtain-browser-crest" aria-hidden="true">
+      <svg viewBox="0 0 180 180" fill="none">
+        <circle cx="90" cy="90" r="78" stroke="#f7dfb0" stroke-width="2" opacity="0.75" />
+        <path d="M90 26 L101 66 L141 77 L101 88 L90 128 L79 88 L39 77 L79 66 Z" stroke="#f7dfb0" stroke-width="2" />
+      </svg>
+      <span class="curtain-spark"></span>
+    </div>
+
+    <div class="curtain-projector-beam" aria-hidden="true">
+      <span class="projector-line"></span>
+      <span class="projector-dot"></span>
+    </div>
+
+    <div id="curtainEndedCard" class="curtain-ended-card" hidden>
+      <p class="exit-kicker">CURTAIN FALLEN</p>
+      <h2 class="exit-title" tabindex="-1">Screening Ended</h2>
+      <p class="exit-copy">You may close this tab, or return to the screening anytime.</p>
+      <div class="exit-actions">
+        <button id="curtainReenterBtn" class="btn-primary" type="button">Return to Screening</button>
+        <button id="curtainBackBtn" class="btn-secondary" type="button" hidden>Go Back</button>
+      </div>
+    </div>
+  </div>
+
+  <script
+    src="./module1.js"
+    defer
+    onerror="window.__sasShowAssetError && window.__sasShowAssetError('module1.js')"
+  ></script>
+</body>
+</html>
