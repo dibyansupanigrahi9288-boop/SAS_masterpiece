@@ -1,329 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAS — Studio Asset Generator</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b0714;
-      --card: #160e28;
-      --gold: #f0c975;
-      --rose: #e88ca5;
-      --ink: #fdf3df;
-      --slate: #bfb2ce;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 24px 16px 48px;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    h1 {
-      margin: 0;
-      font-family: Georgia, serif;
-      color: var(--gold);
-      font-size: 1.75rem;
-    }
-    p { margin: 0; color: var(--slate); line-height: 1.5; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(240, 201, 117, 0.28);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    .card.wide { grid-column: 1 / -1; }
-    .label {
-      font-family: monospace;
-      font-size: 0.9rem;
-      color: var(--gold);
-    }
-    canvas, .svg-preview {
-      max-width: 100%;
-      height: auto;
-      border-radius: 12px;
-      border: 1px solid rgba(191, 178, 206, 0.2);
-      background: #0b0714;
-    }
-    .svg-preview {
-      width: 192px;
-      height: 192px;
-      display: block;
-    }
-    button {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, var(--gold), var(--rose));
-      color: #0b0714;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    button:active { transform: scale(0.98); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAS Asset Generator</title>
+<style>
+  :root {
+    --bg: #0b0714;
+    --surface: #160e28;
+    --gold: #f0c975;
+    --rose: #e88ca5;
+    --text: #fdf3df;
+  }
+  body {
+    margin: 0;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  h1 { color: var(--gold); font-size: 1.5rem; margin-bottom: 10px; text-align: center; }
+  p { color: #bfb2ce; font-size: 0.9rem; text-align: center; max-width: 600px; line-height: 1.5; margin-bottom: 24px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1000px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid rgba(240, 201, 117, 0.3);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .preview-box {
+    background: #05040a;
+    border-radius: 12px;
+    padding: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  canvas { max-width: 100%; height: auto; border-radius: 8px; }
+  .label { font-family: monospace; color: var(--gold); font-size: 0.85rem; }
+  button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    color: #0b0714;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  button:active { transform: scale(0.96); }
+  .svg-box { width: 120px; height: 120px; }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Secret Animation Studios — Asset Generator</h1>
-    <p>Tap each button below to download the 5 required studio assets, then upload all 5 files to the root of your <code>SAS_masterpiece</code> GitHub repository.</p>
 
-    <div class="grid">
-      <div class="card">
-        <span class="label">icon.svg (Vector)</span>
-        <div id="svgPreviewMount" class="svg-preview"></div>
-        <button type="button" id="dlSvg">Download icon.svg</button>
-      </div>
+<h1>Secret Animation Studios</h1>
+<p>Tap each button below to download the required assets. After downloading, upload all 5 files to the root of your GitHub repository.</p>
 
-      <div class="card">
-        <span class="label">icon-192.png (192×192)</span>
-        <canvas id="c192" width="192" height="192"></canvas>
-        <button type="button" id="dl192">Download icon-192.png</button>
-      </div>
-
-      <div class="card">
-        <span class="label">icon-512.png (512×512)</span>
-        <canvas id="c512" width="512" height="512" style="width:192px;height:192px;"></canvas>
-        <button type="button" id="dl512">Download icon-512.png</button>
-      </div>
-
-      <div class="card">
-        <span class="label">icon-512-maskable.png (512×512 safe-zone)</span>
-        <canvas id="cMask" width="512" height="512" style="width:192px;height:192px;"></canvas>
-        <button type="button" id="dlMask">Download icon-512-maskable.png</button>
-      </div>
-
-      <div class="card wide">
-        <span class="label">og-preview.png (1200×630)</span>
-        <canvas id="cOg" width="1200" height="630"></canvas>
-        <button type="button" id="dlOg">Download og-preview.png</button>
-      </div>
-    </div>
+<div class="grid">
+  <!-- SVG Icon -->
+  <div class="card">
+    <span class="label">icon.svg</span>
+    <div class="preview-box" id="svgMount"></div>
+    <button type="button" id="dlSvg">Download icon.svg</button>
   </div>
 
-  <script>
-    const ICON_SVG_MARKUP = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Secret Animation Studios Crest">
+  <!-- 192x192 Icon -->
+  <div class="card">
+    <span class="label">icon-192.png</span>
+    <div class="preview-box"><canvas id="c192" width="192" height="192"></canvas></div>
+    <button type="button" id="dl192">Download icon-192.png</button>
+  </div>
+
+  <!-- 512x512 Icon -->
+  <div class="card">
+    <span class="label">icon-512.png</span>
+    <div class="preview-box"><canvas id="c512" width="512" height="512" style="width:150px;"></canvas></div>
+    <button type="button" id="dl512">Download icon-512.png</button>
+  </div>
+
+  <!-- Maskable Icon -->
+  <div class="card">
+    <span class="label">icon-512-maskable.png</span>
+    <div class="preview-box"><canvas id="cMask" width="512" height="512" style="width:150px;"></canvas></div>
+    <button type="button" id="dlMask">Download icon-512-maskable.png</button>
+  </div>
+
+  <!-- OG Preview -->
+  <div class="card" style="grid-column: 1 / -1;">
+    <span class="label">og-preview.png (1200x630)</span>
+    <div class="preview-box"><canvas id="cOg" width="1200" height="630"></canvas></div>
+    <button type="button" id="dlOg">Download og-preview.png</button>
+  </div>
+</div>
+
+<script>
+  // --- SVG Source ---
+  const SVG_SOURCE = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="42%" r="62%">
-      <stop offset="0%" stop-color="#1e1336" />
+    <radialGradient id="bg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#1d1234" />
       <stop offset="100%" stop-color="#0b0714" />
     </radialGradient>
-    <linearGradient id="crestGrad" x1="15%" y1="12%" x2="85%" y2="88%">
+    <linearGradient id="crest" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#f0c975" />
       <stop offset="100%" stop-color="#e88ca5" />
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="108" fill="url(#bgGlow)" />
-  <circle cx="256" cy="256" r="204" fill="none" stroke="url(#crestGrad)" stroke-width="8" opacity="0.55" />
-  <circle cx="256" cy="256" r="186" fill="none" stroke="#f0c975" stroke-width="2" opacity="0.28" />
-  <path d="M256 98 L278 164 L344 186 L278 208 L256 274 L234 208 L168 186 L234 164 Z" fill="url(#crestGrad)" />
-  <path d="M148 378 H364 V334 L334 308 V340 H298 V276 L256 244 L214 276 V340 H178 V308 L148 334 Z" fill="url(#crestGrad)" opacity="0.94" />
-  <path d="M236 378 V338 C236 326 245 318 256 318 C267 318 276 326 276 338 V378 Z" fill="#0b0714" />
+  <rect width="512" height="512" rx="108" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="200" fill="none" stroke="url(#crest)" stroke-width="6" opacity="0.6" stroke-dasharray="12 8" />
+  <path d="M256 100 L276 160 L336 180 L276 200 L256 260 L236 200 L176 180 L236 160 Z" fill="url(#crest)" />
+  <path d="M150 380 V280 L180 240 L210 280 V380 M226 380 V220 L256 180 L286 220 V380 M302 380 V280 L332 240 L362 280 V380" fill="none" stroke="url(#crest)" stroke-width="12" stroke-linejoin="round" />
+  <line x1="120" y1="380" x2="392" y2="380" stroke="url(#crest)" stroke-width="14" stroke-linecap="round" />
 </svg>`;
 
-    document.getElementById('svgPreviewMount').innerHTML = ICON_SVG_MARKUP;
+  document.getElementById('svgMount').innerHTML = SVG_SOURCE;
 
-    function drawCrest(ctx, cx, cy, size) {
-      const s = size / 512;
-      ctx.save();
-      ctx.translate(cx - 256 * s, cy - 256 * s);
-      ctx.scale(s, s);
+  // --- Drawing Logic ---
+  function drawCrest(ctx, cx, cy, size) {
+    const s = size / 512;
+    ctx.save();
+    ctx.translate(cx - 256 * s, cy - 256 * s);
+    ctx.scale(s, s);
 
-      const grad = ctx.createLinearGradient(80, 60, 430, 450);
-      grad.addColorStop(0, '#f0c975');
-      grad.addColorStop(1, '#e88ca5');
+    const grad = ctx.createLinearGradient(80, 60, 430, 450);
+    grad.addColorStop(0, '#f0c975');
+    grad.addColorStop(1, '#e88ca5');
 
-      // Outer & inner crest rings
-      ctx.strokeStyle = grad;
-      ctx.globalAlpha = 0.55;
-      ctx.lineWidth = 8;
-      ctx.beginPath();
-      ctx.arc(256, 256, 204, 0, Math.PI * 2);
-      ctx.stroke();
+    // Outer Ring
+    ctx.strokeStyle = grad;
+    ctx.globalAlpha = 0.6;
+    ctx.lineWidth = 8;
+    ctx.setLineDash([12, 8]);
+    ctx.beginPath();
+    ctx.arc(256, 256, 200, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
 
-      ctx.strokeStyle = '#f0c975';
-      ctx.globalAlpha = 0.28;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(256, 256, 186, 0, Math.PI * 2);
-      ctx.stroke();
+    // Star
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(256, 100); ctx.lineTo(276, 160); ctx.lineTo(336, 180);
+    ctx.lineTo(276, 200); ctx.lineTo(256, 260); ctx.lineTo(236, 200);
+    ctx.lineTo(176, 180); ctx.lineTo(236, 160);
+    ctx.closePath();
+    ctx.fill();
 
-      // Guiding Star
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.moveTo(256, 98);
-      ctx.lineTo(278, 164);
-      ctx.lineTo(344, 186);
-      ctx.lineTo(278, 208);
-      ctx.lineTo(256, 274);
-      ctx.lineTo(234, 208);
-      ctx.lineTo(168, 186);
-      ctx.lineTo(234, 164);
-      ctx.closePath();
-      ctx.fill();
+    // Castle
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 12;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(150, 380); ctx.lineTo(150, 280); ctx.lineTo(180, 240); ctx.lineTo(210, 280); ctx.lineTo(210, 380);
+    ctx.moveTo(226, 380); ctx.lineTo(226, 220); ctx.lineTo(256, 180); ctx.lineTo(286, 220); ctx.lineTo(286, 380);
+    ctx.moveTo(302, 380); ctx.lineTo(302, 280); ctx.lineTo(332, 240); ctx.lineTo(362, 280); ctx.lineTo(362, 380);
+    ctx.stroke();
 
-      // Studio Castle
-      ctx.globalAlpha = 0.94;
-      ctx.beginPath();
-      ctx.moveTo(148, 378);
-      ctx.lineTo(364, 378);
-      ctx.lineTo(364, 334);
-      ctx.lineTo(334, 308);
-      ctx.lineTo(334, 340);
-      ctx.lineTo(298, 340);
-      ctx.lineTo(298, 276);
-      ctx.lineTo(256, 244);
-      ctx.lineTo(214, 276);
-      ctx.lineTo(214, 340);
-      ctx.lineTo(178, 340);
-      ctx.lineTo(178, 308);
-      ctx.lineTo(148, 334);
-      ctx.closePath();
-      ctx.fill();
+    // Base Line
+    ctx.lineWidth = 14;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(120, 380);
+    ctx.lineTo(392, 380);
+    ctx.stroke();
 
-      // Archway cutout
-      ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+
+  function renderIcon(canvas, maskable) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    
+    if (maskable) {
+      // Solid background for maskable icon safe zone
       ctx.fillStyle = '#0b0714';
-      ctx.beginPath();
-      ctx.moveTo(236, 378);
-      ctx.lineTo(236, 338);
-      ctx.quadraticCurveTo(236, 318, 256, 318);
-      ctx.quadraticCurveTo(276, 318, 276, 338);
-      ctx.lineTo(276, 378);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    function renderSquareIcon(canvas, maskable) {
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-
-      if (maskable) {
-        // Solid #0b0714 field with crest inside 80% safe zone
-        ctx.fillStyle = '#0b0714';
-        ctx.fillRect(0, 0, w, h);
-        drawCrest(ctx, w / 2, h / 2, w * 0.78);
-      } else {
-        const bg = ctx.createRadialGradient(w * 0.5, h * 0.42, w * 0.05, w * 0.5, h * 0.5, w * 0.65);
-        bg.addColorStop(0, '#1e1336');
-        bg.addColorStop(1, '#0b0714');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, w, h);
-        drawCrest(ctx, w / 2, h / 2, w * 0.94);
-      }
-    }
-
-    function renderOgPreview(canvas) {
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-
-      const bg = ctx.createLinearGradient(0, 0, w, h);
-      bg.addColorStop(0, '#0b0714');
-      bg.addColorStop(0.55, '#160e28');
-      bg.addColorStop(1, '#0d0719');
+      ctx.fillRect(0, 0, w, h);
+      drawCrest(ctx, w / 2, h / 2, w * 0.75); // 75% size for safe zone
+    } else {
+      // Gradient background
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.4, w * 0.05, w * 0.5, h * 0.5, w * 0.65);
+      bg.addColorStop(0, '#1d1234');
+      bg.addColorStop(1, '#0b0714');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
-
-      // Soft ambient glows
-      const g1 = ctx.createRadialGradient(260, 315, 20, 260, 315, 320);
-      g1.addColorStop(0, 'rgba(240, 201, 117, 0.22)');
-      g1.addColorStop(1, 'rgba(11, 7, 20, 0)');
-      ctx.fillStyle = g1;
-      ctx.fillRect(0, 0, w, h);
-
-      const g2 = ctx.createRadialGradient(960, 180, 20, 960, 180, 340);
-      g2.addColorStop(0, 'rgba(232, 140, 165, 0.18)');
-      g2.addColorStop(1, 'rgba(11, 7, 20, 0)');
-      ctx.fillStyle = g2;
-      ctx.fillRect(0, 0, w, h);
-
-      // Inner gold frame (14px inset -> 1172x602)
-      ctx.strokeStyle = 'rgba(240, 201, 117, 0.36)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(14, 14, w - 28, h - 28);
-
-      // Crest on the left
-      drawCrest(ctx, 255, 315, 340);
-
-      // Typography (48px Georgia at x=470 fits cleanly inside 1172px border)
-      ctx.fillStyle = '#f0c975';
-      ctx.font = '600 18px sans-serif';
-      ctx.fillText('FEATURE PRESENTATION · MODULE 1', 470, 232);
-
-      ctx.fillStyle = '#fdf3df';
-      ctx.font = '600 48px Georgia, serif';
-      ctx.fillText('Secret Animation Studios', 470, 304);
-
-      ctx.fillStyle = '#e88ca5';
-      ctx.font = 'italic 34px Georgia, serif';
-      ctx.fillText('Moonlit Whispers', 470, 362);
-
-      ctx.fillStyle = '#bfb2ce';
-      ctx.font = '400 22px sans-serif';
-      ctx.fillText('Step past the lantern gate into an intimate animated short.', 470, 422);
+      drawCrest(ctx, w / 2, h / 2, w * 0.9);
     }
+  }
 
-    function triggerDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-    }
+  function renderOg(canvas) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
 
-    function downloadCanvas(canvas, filename) {
-      canvas.toBlob((blob) => {
-        if (blob) triggerDownload(blob, filename);
-      }, 'image/png');
-    }
+    // Background
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#0b0714');
+    bg.addColorStop(0.5, '#160e28');
+    bg.addColorStop(1, '#0d0719');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
 
-    const c192 = document.getElementById('c192');
-    const c512 = document.getElementById('c512');
-    const cMask = document.getElementById('cMask');
-    const cOg = document.getElementById('cOg');
+    // Gold Border
+    ctx.strokeStyle = 'rgba(240, 201, 117, 0.4)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(20, 20, w - 40, h - 40);
 
-    renderSquareIcon(c192, false);
-    renderSquareIcon(c512, false);
-    renderSquareIcon(cMask, true);
-    renderOgPreview(cOg);
+    // Crest on left
+    drawCrest(ctx, 220, h / 2, 380);
 
-    document.getElementById('dlSvg').addEventListener('click', () => {
-      const blob = new Blob([ICON_SVG_MARKUP], { type: 'image/svg+xml;charset=utf-8' });
-      triggerDownload(blob, 'icon.svg');
-    });
-    document.getElementById('dl192').addEventListener('click', () => downloadCanvas(c192, 'icon-192.png'));
-    document.getElementById('dl512').addEventListener('click', () => downloadCanvas(c512, 'icon-512.png'));
-    document.getElementById('dlMask').addEventListener('click', () => downloadCanvas(cMask, 'icon-512-maskable.png'));
-    document.getElementById('dlOg').addEventListener('click', () => downloadCanvas(cOg, 'og-preview.png'));
-  </script>
+    // Text on right
+    ctx.textAlign = 'left';
+    
+    ctx.fillStyle = '#f0c975';
+    ctx.font = '600 24px sans-serif';
+    ctx.letterSpacing = '2px';
+    ctx.fillText('SECRET ANIMATION STUDIOS', 460, 240);
+
+    ctx.fillStyle = '#fdf3df';
+    ctx.font = '700 64px Georgia, serif';
+    ctx.fillText('Unlock Your Story', 460, 310);
+
+    ctx.fillStyle = '#e88ca5';
+    ctx.font = 'italic 32px Georgia, serif';
+    ctx.fillText('A Private Screening', 460, 360);
+
+    ctx.fillStyle = '#bfb2ce';
+    ctx.font = '400 22px sans-serif';
+    ctx.fillText('Step past the vault into an intimate animated short.', 460, 410);
+  }
+
+  // --- Render All ---
+  const c192 = document.getElementById('c192');
+  const c512 = document.getElementById('c512');
+  const cMask = document.getElementById('cMask');
+  const cOg = document.getElementById('cOg');
+
+  renderIcon(c192, false);
+  renderIcon(c512, false);
+  renderIcon(cMask, true);
+  renderOg(cOg);
+
+  // --- Download Logic ---
+  function downloadBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  document.getElementById('dlSvg').addEventListener('click', () => {
+    downloadBlob(new Blob([SVG_SOURCE], { type: 'image/svg+xml' }), 'icon.svg');
+  });
+
+  document.getElementById('dl192').addEventListener('click', () => {
+    c192.toBlob(b => downloadBlob(b, 'icon-192.png'), 'image/png');
+  });
+
+  document.getElementById('dl512').addEventListener('click', () => {
+    c512.toBlob(b => downloadBlob(b, 'icon-512.png'), 'image/png');
+  });
+
+  document.getElementById('dlMask').addEventListener('click', () => {
+    cMask.toBlob(b => downloadBlob(b, 'icon-512-maskable.png'), 'image/png');
+  });
+
+  document.getElementById('dlOg').addEventListener('click', () => {
+    cOg.toBlob(b => downloadBlob(b, 'og-preview.png'), 'image/png');
+  });
+</script>
 </body>
 </html>
