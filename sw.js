@@ -1,11 +1,12 @@
 /* ============================================================================
-   Secret Animation Studios — Service Worker (v3)
+   Secret Animation Studios — Service Worker (v4)
    - Per-file Promise.allSettled caching (missing icon won't break install)
+   - Query-string normalization (LOW-001) so ?v=1..?v=9 never duplicate entries
    - Network-first for HTML/manifest, stale-while-revalidate for assets
    - Guaranteed Response fallback (never undefined)
    ============================================================================ */
 
-const CACHE_NAME = 'sas-m1-v3';
+const CACHE_NAME = 'sas-m1-v4';
 
 const REQUIRED_SHELL = [
   './module1.html',
@@ -22,6 +23,14 @@ const OPTIONAL_ASSETS = [
   './og-preview.png'
 ];
 
+function normalizeCacheKey(request) {
+  const url = new URL(request.url);
+  if (request.mode === 'navigate' || url.pathname.endsWith('/module1.html')) {
+    return './module1.html';
+  }
+  return url.origin + url.pathname;
+}
+
 async function cacheOne(cache, url) {
   try {
     const response = await fetch(new Request(url, { cache: 'reload' }));
@@ -37,8 +46,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      await Promise.allSettled(REQUIRED_SHELL.map(url => cacheOne(cache, url)));
-      await Promise.allSettled(OPTIONAL_ASSETS.map(url => cacheOne(cache, url)));
+      await Promise.allSettled(REQUIRED_SHELL.map((url) => cacheOne(cache, url)));
+      await Promise.allSettled(OPTIONAL_ASSETS.map((url) => cacheOne(cache, url)));
     })()
   );
 });
@@ -48,7 +57,7 @@ self.addEventListener('activate', (event) => {
     (async () => {
       const keys = await caches.keys();
       await Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
       );
       await self.clients.claim();
     })()
@@ -68,6 +77,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  const cacheKey = normalizeCacheKey(request);
+
   const isDocOrManifest =
     request.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
@@ -80,13 +91,13 @@ self.addEventListener('fetch', (event) => {
         try {
           const fresh = await fetch(request);
           if (fresh && fresh.ok) {
-            await cache.put(request, fresh.clone());
+            await cache.put(cacheKey, fresh.clone());
           }
           return fresh;
         } catch {
-          const fallback = await cache.match(request);
+          const fallback = await cache.match(request, { ignoreSearch: true });
           if (fallback) return fallback;
-          const shell = await cache.match('./module1.html');
+          const shell = await cache.match('./module1.html', { ignoreSearch: true });
           if (shell) return shell;
           return new Response('Offline — reconnect to load Secret Animation Studios.', {
             status: 503,
@@ -101,12 +112,12 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(request);
+      const cached = await cache.match(request, { ignoreSearch: true });
 
       const networkPromise = fetch(request)
-        .then(fresh => {
+        .then((fresh) => {
           if (fresh && fresh.ok) {
-            cache.put(request, fresh.clone());
+            cache.put(cacheKey, fresh.clone());
           }
           return fresh;
         })
