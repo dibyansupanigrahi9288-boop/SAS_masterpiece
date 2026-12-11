@@ -1,13 +1,11 @@
 /* ============================================================================
-   Secret Animation Studios — Module 1 Service Worker (sw.js)
-   - Per-file caching with Promise.allSettled (missing optional icons never
-     break install or wipe out shell caching)
-   - Network-first for HTML & manifest with offline cache fallback
-   - Stale-while-revalidate for static assets guaranteed to return a Response
-   - Supports SKIP_WAITING message for one-tap update toast
+   Secret Animation Studios — Service Worker (v3)
+   - Per-file Promise.allSettled caching (missing icon won't break install)
+   - Network-first for HTML/manifest, stale-while-revalidate for assets
+   - Guaranteed Response fallback (never undefined)
    ============================================================================ */
 
-const CACHE_NAME = 'sas-module1-v3';
+const CACHE_NAME = 'sas-m1-v3';
 
 const REQUIRED_SHELL = [
   './module1.html',
@@ -24,10 +22,14 @@ const OPTIONAL_ASSETS = [
   './og-preview.png'
 ];
 
-async function cacheFileSafely(cache, url) {
-  const res = await fetch(new Request(url, { cache: 'reload' }));
-  if (res && res.ok) {
-    await cache.put(url, res.clone());
+async function cacheOne(cache, url) {
+  try {
+    const response = await fetch(new Request(url, { cache: 'reload' }));
+    if (response && response.ok) {
+      await cache.put(url, response.clone());
+    }
+  } catch (err) {
+    console.warn(`[SW] Failed to cache: ${url}`, err);
   }
 }
 
@@ -35,8 +37,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      await Promise.allSettled(REQUIRED_SHELL.map((url) => cacheFileSafely(cache, url)));
-      await Promise.allSettled(OPTIONAL_ASSETS.map((url) => cacheFileSafely(cache, url)));
+      await Promise.allSettled(REQUIRED_SHELL.map(url => cacheOne(cache, url)));
+      await Promise.allSettled(OPTIONAL_ASSETS.map(url => cacheOne(cache, url)));
     })()
   );
 });
@@ -46,9 +48,7 @@ self.addEventListener('activate', (event) => {
     (async () => {
       const keys = await caches.keys();
       await Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
       );
       await self.clients.claim();
     })()
@@ -68,24 +68,27 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  const isHtmlOrManifest =
+  const isDocOrManifest =
     request.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
     url.pathname.endsWith('.webmanifest');
 
-  if (isHtmlOrManifest) {
+  if (isDocOrManifest) {
     event.respondWith(
       (async () => {
         const cache = await caches.open(CACHE_NAME);
         try {
-          const networkRes = await fetch(request);
-          if (networkRes && networkRes.ok) {
-            cache.put(request, networkRes.clone());
+          const fresh = await fetch(request);
+          if (fresh && fresh.ok) {
+            await cache.put(request, fresh.clone());
           }
-          return networkRes;
+          return fresh;
         } catch {
-          const cached = (await cache.match(request)) || (await cache.match('./module1.html'));
-          return cached || new Response('Offline — please reconnect to load the studio.', {
+          const fallback = await cache.match(request);
+          if (fallback) return fallback;
+          const shell = await cache.match('./module1.html');
+          if (shell) return shell;
+          return new Response('Offline — reconnect to load Secret Animation Studios.', {
             status: 503,
             headers: { 'Content-Type': 'text/plain; charset=utf-8' }
           });
@@ -95,18 +98,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate guaranteed to always resolve to a real Response
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(request);
 
       const networkPromise = fetch(request)
-        .then((networkRes) => {
-          if (networkRes && networkRes.ok) {
-            cache.put(request, networkRes.clone());
+        .then(fresh => {
+          if (fresh && fresh.ok) {
+            cache.put(request, fresh.clone());
           }
-          return networkRes;
+          return fresh;
         })
         .catch(() => null);
 
@@ -115,8 +117,8 @@ self.addEventListener('fetch', (event) => {
         return cached;
       }
 
-      const networkRes = await networkPromise;
-      return networkRes || new Response('', { status: 504 });
+      const fresh = await networkPromise;
+      return fresh || new Response('', { status: 504 });
     })()
   );
 });
