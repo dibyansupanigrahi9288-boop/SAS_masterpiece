@@ -1,8 +1,8 @@
 {
-  "id": "sas-moonlit-whispers-m1",
+  "id": "sas-unlock-your-story-m1",
   "name": "Secret Animation Studios",
   "short_name": "SAS",
-  "description": "An interactive animated short experience by Secret Animation Studios.",
+  "description": "Unlock Your Story — an interactive animated short by Secret Animation Studios.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./module1.html",
@@ -42,7 +42,7 @@
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Secret Animation Studios — Moonlit Whispers"
+      "label": "Secret Animation Studios — Unlock Your Story"
     },
     {
       "src": "./icon-512.png",
