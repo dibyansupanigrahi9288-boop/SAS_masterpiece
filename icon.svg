@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Secret Animation Studios Crest">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="42%" r="62%">
-      <stop offset="0%" stop-color="#1e1336" />
+    <radialGradient id="bg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#1d1234" />
       <stop offset="100%" stop-color="#0b0714" />
     </radialGradient>
-    <linearGradient id="crestGrad" x1="15%" y1="12%" x2="85%" y2="88%">
+    <linearGradient id="crest" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#f0c975" />
       <stop offset="100%" stop-color="#e88ca5" />
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="108" fill="url(#bgGlow)" />
-  <circle cx="256" cy="256" r="204" fill="none" stroke="url(#crestGrad)" stroke-width="8" opacity="0.55" />
-  <circle cx="256" cy="256" r="186" fill="none" stroke="#f0c975" stroke-width="2" opacity="0.28" />
-  <path d="M256 98 L278 164 L344 186 L278 208 L256 274 L234 208 L168 186 L234 164 Z" fill="url(#crestGrad)" />
-  <path d="M148 378 H364 V334 L334 308 V340 H298 V276 L256 244 L214 276 V340 H178 V308 L148 334 Z" fill="url(#crestGrad)" opacity="0.94" />
-  <path d="M236 378 V338 C236 326 245 318 256 318 C267 318 276 326 276 338 V378 Z" fill="#0b0714" />
+  <rect width="512" height="512" rx="108" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="200" fill="none" stroke="url(#crest)" stroke-width="6" opacity="0.6" stroke-dasharray="12 8" />
+  <path d="M256 100 L276 160 L336 180 L276 200 L256 260 L236 200 L176 180 L236 160 Z" fill="url(#crest)" />
+  <path d="M150 380 V280 L180 240 L210 280 V380 M226 380 V220 L256 180 L286 220 V380 M302 380 V280 L332 240 L362 280 V380" fill="none" stroke="url(#crest)" stroke-width="12" stroke-linejoin="round" />
+  <line x1="120" y1="380" x2="392" y2="380" stroke="url(#crest)" stroke-width="14" stroke-linecap="round" />
 </svg>
